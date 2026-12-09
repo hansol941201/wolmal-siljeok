@@ -75,7 +75,9 @@ main { min-height: 0; flex: 1; display: flex; flex-direction: column; padding: 1
 .region-field { min-width: 105px; }
 .household-field { min-width: 80px; max-width: 90px; flex: 0 0 84px; }
 .year-separator { align-self: center; margin-top: 20px; font-weight: 700; color: #17375E; }
-.search-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 14px; }
+.search-actions { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.pdf-work-type-option { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.pdf-work-type-option input { width: 17px; height: 17px; margin: 0; accent-color: #F58220; }
 
 .result-summary { min-height: 48px; display: flex; align-items: center; padding: 8px 2px; }
 .result-count { margin-left: 10px; color: #F58220; font-size: 19px; font-weight: 700; }
@@ -197,6 +199,7 @@ html, body { max-width: 100%; }
 
   #pdfDoc .pdf-head{border-bottom:.7mm solid #093647;padding-bottom:2mm;margin-bottom:4mm;overflow:hidden;}
   #pdfDoc .pdf-head b{font-size:12pt;color:#093647;float:left;}
+  #pdfDoc .pdf-head em{float:left;margin:.4mm 0 0 4mm;padding:.6mm 3mm;border-radius:1mm;background:#EF7716;color:#fff;font-style:normal;font-size:9.5pt;font-weight:700;}
   #pdfDoc .pdf-head span{float:right;font-size:8.5pt;color:#5A6970;padding-top:2mm;}
 
   #pdfDoc table{width:100%;border-collapse:collapse;font-size:7.6pt;table-layout:fixed;}
@@ -248,7 +251,7 @@ html, body { max-width: 100%; }
         <h2>검색조건</h2>
         <div class="search-fields">
           <div class="field-group"><label for="workTypeButton">공종</label><div id="workTypeCombo" class="check-combo"><button id="workTypeButton" class="check-combo-button" type="button">전체</button><div id="workTypePanel" class="check-combo-panel"></div></div></div>
-          <div class="field-group patent-field"><label for="patentFilter">특허번호</label><select id="patentFilter"><option value="">전체</option></select></div>
+          <div class="field-group patent-field"><label for="patentButton">특허번호</label><div id="patentCombo" class="check-combo"><button id="patentButton" class="check-combo-button" type="button">전체</button><div id="patentPanel" class="check-combo-panel"></div></div></div>
           <div class="field-group region-field"><label for="regionButton">지역</label><div id="regionCombo" class="check-combo"><button id="regionButton" class="check-combo-button" type="button">전체</button><div id="regionPanel" class="check-combo-panel"></div></div></div>
           <div class="field-group region-field"><label for="cityFilter">도시</label><select id="cityFilter"><option value="">전체</option></select></div>
           <div class="field-group household-field"><label for="householdInput">세대수</label><input id="householdInput" type="text" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="최소" /></div>
@@ -259,7 +262,7 @@ html, body { max-width: 100%; }
         <div class="search-actions">
           <button id="searchButton" type="button">검색</button>
           <button id="clearButton" class="secondary-button" type="button">초기화</button>
-          <button id="exportXlsxButton" class="accent-button" type="button">엑셀 내보내기</button><button id="exportCsvButton" class="secondary-button" type="button">CSV</button><button id="exportPdfButton" class="secondary-button" type="button" title="A4 세로 PDF 로 바로 저장합니다. 저장 위치는 브라우저 다운로드 설정(예: 바탕 화면)을 따릅니다.">PDF 내보내기</button>
+          <button id="exportXlsxButton" class="accent-button" type="button">엑셀 내보내기</button><button id="exportCsvButton" class="secondary-button" type="button">CSV</button><label class="pdf-work-type-option"><input id="pdfIncludeWorkType" type="checkbox">PDF에 공종명 포함</label><button id="exportPdfButton" class="secondary-button" type="button" title="A4 세로 PDF 로 바로 저장합니다. 저장 위치는 브라우저 다운로드 설정(예: 바탕 화면)을 따릅니다.">PDF 내보내기</button>
         </div>
       </section>
 
@@ -342,7 +345,7 @@ T=Gr(p[0],false);k=p.index+p[0].length}break;case"s":break;case"database-range":
 if(xr(e,"index.xml"))throw new Error("Unsupported NUMBERS 09 file");throw new Error("Unsupported ZIP file")}var a=Nr(e);var n=Kn(Or(e,"[Content_Types].xml"));var i=false;var s,f;if(n.workbooks.length===0){f="xl/workbook.xml";if(Rr(e,f,true))n.workbooks.push(f)}if(n.workbooks.length===0){f="xl/workbook.bin";if(!Rr(e,f,true))throw new Error("Could not find workbook");n.workbooks.push(f);i=true}if(n.workbooks[0].slice(-3)=="bin")i=true;var o={};var c={};if(!r.bookSheets&&!r.bookProps){Cd=[];if(n.sst)try{Cd=Tm(Rr(e,jg(n.sst)),n.sst,r)}catch(l){if(r.WTF)throw l}if(r.cellStyles&&n.themes.length)o=km(Or(e,n.themes[0].replace(/^\//,""),true)||"",n.themes[0],r);if(n.style)c=wm(Rr(e,jg(n.style)),n.style,o,r)}n.links.map(function(t){try{var a=Qn(Or(e,Zn(jg(t))),t);return Sm(Rr(e,jg(t)),a,t,r)}catch(n){}});var u=vm(Rr(e,jg(n.workbooks[0])),n.workbooks[0],r);var h={},d="";if(n.coreprops.length){d=Rr(e,jg(n.coreprops[0]),true);if(d)h=ui(d);if(n.extprops.length!==0){d=Rr(e,jg(n.extprops[0]),true);if(d)bi(d,h,r)}}var v={};if(!r.bookSheets||r.bookProps){if(n.custprops.length!==0){d=Or(e,jg(n.custprops[0]),true);if(d)v=ki(d,r)}}var p={};if(r.bookSheets||r.bookProps){if(u.Sheets)s=u.Sheets.map(function I(e){return e.name});else if(h.Worksheets&&h.SheetNames.length>0)s=h.SheetNames;if(r.bookProps){p.Props=h;p.Custprops=v}if(r.bookSheets&&typeof s!=="undefined")p.SheetNames=s;if(r.bookSheets?p.SheetNames:r.bookProps)return p}s={};var m={};if(r.bookDeps&&n.calcchain)m=ym(Rr(e,jg(n.calcchain)),n.calcchain,r);var b=0;var g={};var w,k;{var T=u.Sheets;h.Worksheets=T.length;h.SheetNames=[];for(var E=0;E!=T.length;++E){h.SheetNames[E]=T[E].name}}var y=i?"bin":"xml";var S=n.workbooks[0].lastIndexOf("/");var _=(n.workbooks[0].slice(0,S+1)+"_rels/"+n.workbooks[0].slice(S+1)+".rels").replace(/^\//,"");if(!xr(e,_))_="xl/_rels/workbook."+y+".rels";var A=Qn(Or(e,_,true),_.replace(/_rels.*/,"s5s"));if((n.metadata||[]).length>=1){r.xlmeta=_m(Rr(e,jg(n.metadata[0])),n.metadata[0],r)}if((n.people||[]).length>=1){r.people=lu(Rr(e,jg(n.people[0])),r)}if(A)A=Vg(A,u.Sheets);var x=Rr(e,"xl/worksheets/sheet.xml",true)?1:0;e:for(b=0;b!=h.Worksheets;++b){var C="sheet";if(A&&A[b]){w="xl/"+A[b][1].replace(/[\/]?xl\//,"");if(!xr(e,w))w=A[b][1];if(!xr(e,w))w=_.replace(/_rels\/.*$/,"")+A[b][1];C=A[b][2]}else{w="xl/worksheets/sheet"+(b+1-x)+"."+y;w=w.replace(/sheet0\./,"sheet.")}k=w.replace(/^(.*)(\/)([^\/]*)$/,"$1/_rels/$3.rels");if(r&&r.sheets!=null)switch(typeof r.sheets){case"number":if(b!=r.sheets)continue e;break;case"string":if(h.SheetNames[b].toLowerCase()!=r.sheets.toLowerCase())continue e;break;default:if(Array.isArray&&Array.isArray(r.sheets)){var R=false;for(var O=0;O!=r.sheets.length;++O){if(typeof r.sheets[O]=="number"&&r.sheets[O]==b)R=1;if(typeof r.sheets[O]=="string"&&r.sheets[O].toLowerCase()==h.SheetNames[b].toLowerCase())R=1}if(!R)continue e};}Gg(e,w,k,h.SheetNames[b],b,g,s,C,r,u,o,c)}p={Directory:n,Workbook:u,Props:h,Custprops:v,Deps:m,Sheets:s,SheetNames:h.SheetNames,Strings:Cd,Styles:c,Themes:o,SSF:gr(X)};if(r&&r.bookFiles){if(e.files){p.keys=a;p.files=e.files}else{p.keys=[];p.files={};e.FullPaths.forEach(function(r,t){r=r.replace(/^Root Entry[\/]/,"");p.keys.push(r);p.files[r]=e.FileIndex[t]})}}if(r&&r.bookVBA){if(n.vba.length>0)p.vbaraw=Rr(e,jg(n.vba[0]),true);else if(n.defaults&&n.defaults.bin===gu)p.vbaraw=Rr(e,"xl/vbaProject.bin",true)}return p}function $g(e,r){var t=r||{};var a="Workbook",n=Ke.find(e,a);try{a="/!DataSpaces/Version";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);Ko(n.content);a="/!DataSpaces/DataSpaceMap";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var i=qo(n.content);if(i.length!==1||i[0].comps.length!==1||i[0].comps[0].t!==0||i[0].name!=="StrongEncryptionDataSpace"||i[0].comps[0].v!=="EncryptedPackage")throw new Error("ECMA-376 Encrypted file bad "+a);a="/!DataSpaces/DataSpaceInfo/StrongEncryptionDataSpace";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var s=Zo(n.content);if(s.length!=1||s[0]!="StrongEncryptionTransform")throw new Error("ECMA-376 Encrypted file bad "+a);a="/!DataSpaces/TransformInfo/StrongEncryptionTransform/!Primary";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);ec(n.content)}catch(f){}a="/EncryptionInfo";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);var o=ac(n.content);a="/EncryptedPackage";n=Ke.find(e,a);if(!n||!n.content)throw new Error("ECMA-376 Encrypted file missing "+a);if(o[0]==4&&typeof decrypt_agile!=="undefined")return decrypt_agile(o[1],n.content,t.password||"",t);if(o[0]==2&&typeof decrypt_std76!=="undefined")return decrypt_std76(o[1],n.content,t.password||"",t);throw new Error("File is password-protected")}function Yg(e,r){if(r.bookType=="ods")return tg(e,r);if(r.bookType=="numbers")return Ug(e,r);if(r.bookType=="xlsb")return Kg(e,r);return Jg(e,r)}function Kg(e,r){au=1024;if(e&&!e.SSF){e.SSF=gr(X)}if(e&&e.SSF){ze();He(e.SSF);r.revssf=nr(e.SSF);r.revssf[e.SSF[65535]]=0;r.ssf=e.SSF}r.rels={};r.wbrels={};r.Strings=[];r.Strings.Count=0;r.Strings.Unique=0;if(Od)r.revStrings=new Map;else{r.revStrings={};r.revStrings.foo=[];delete r.revStrings.foo}var t=r.bookType=="xlsb"?"bin":"xml";var a=Tu.indexOf(r.bookType)>-1;var n=Yn();Hg(r=r||{});var i=Dr();var s="",f=0;r.cellXfs=[];Dd(r.cellXfs,{},{revssf:{General:0}});if(!e.Props)e.Props={};s="docProps/core.xml";Fr(i,s,di(e.Props,r));n.coreprops.push(s);ri(r.rels,2,s,qn.CORE_PROPS);s="docProps/app.xml";if(e.Props&&e.Props.SheetNames){}else if(!e.Workbook||!e.Workbook.Sheets)e.Props.SheetNames=e.SheetNames;else{var o=[];for(var c=0;c<e.SheetNames.length;++c)if((e.Workbook.Sheets[c]||{}).Hidden!=2)o.push(e.SheetNames[c]);e.Props.SheetNames=o}e.Props.Worksheets=e.Props.SheetNames.length;Fr(i,s,gi(e.Props,r));n.extprops.push(s);ri(r.rels,3,s,qn.EXT_PROPS);if(e.Custprops!==e.Props&&rr(e.Custprops||{}).length>0){s="docProps/custom.xml";Fr(i,s,Ti(e.Custprops,r));n.custprops.push(s);ri(r.rels,4,s,qn.CUST_PROPS)}for(f=1;f<=e.SheetNames.length;++f){var l={"!id":{}};var u=e.Sheets[e.SheetNames[f-1]];var h=(u||{})["!type"]||"sheet";switch(h){case"chart":;default:s="xl/worksheets/sheet"+f+"."+t;Fr(i,s,xm(f-1,s,r,e,l));n.sheets.push(s);ri(r.wbrels,-1,"worksheets/sheet"+f+"."+t,qn.WS[0]);}if(u){var d=u["!comments"];var v=false;var p="";if(d&&d.length>0){p="xl/comments"+f+"."+t;Fr(i,p,Im(d,p,r));n.comments.push(p);ri(l,-1,"../comments"+f+"."+t,qn.CMNT);v=true}if(u["!legacy"]){if(v)Fr(i,"xl/drawings/vmlDrawing"+f+".vml",nu(f,u["!comments"]))}delete u["!comments"];delete u["!legacy"]}if(l["!id"].rId1)Fr(i,Zn(s),ei(l))}if(r.Strings!=null&&r.Strings.length>0){s="xl/sharedStrings."+t;Fr(i,s,Om(r.Strings,s,r));n.strs.push(s);ri(r.wbrels,-1,"sharedStrings."+t,qn.SST)}s="xl/workbook."+t;Fr(i,s,Am(e,s,r));n.workbooks.push(s);ri(r.rels,1,s,qn.WB);s="xl/theme/theme1.xml";Fr(i,s,Il(e.Themes,r));n.themes.push(s);ri(r.wbrels,-1,"theme/theme1.xml",qn.THEME);s="xl/styles."+t;Fr(i,s,Rm(e,s,r));n.styles.push(s);ri(r.wbrels,-1,"styles."+t,qn.STY);if(e.vbaraw&&a){s="xl/vbaProject.bin";Fr(i,s,e.vbaraw);n.vba.push(s);ri(r.wbrels,-1,"vbaProject.bin",qn.VBA)}s="xl/metadata."+t;Fr(i,s,Nm(s));n.metadata.push(s);ri(r.wbrels,-1,"metadata."+t,qn.XLMETA);Fr(i,"[Content_Types].xml",Jn(n,r));Fr(i,"_rels/.rels",ei(r.rels));Fr(i,"xl/_rels/workbook."+t+".rels",ei(r.wbrels));delete r.revssf;delete r.ssf;return i}function Jg(e,r){au=1024;if(e&&!e.SSF){e.SSF=gr(X)}if(e&&e.SSF){ze();He(e.SSF);r.revssf=nr(e.SSF);r.revssf[e.SSF[65535]]=0;r.ssf=e.SSF}r.rels={};r.wbrels={};r.Strings=[];r.Strings.Count=0;r.Strings.Unique=0;if(Od)r.revStrings=new Map;else{r.revStrings={};r.revStrings.foo=[];delete r.revStrings.foo}var t="xml";var a=Tu.indexOf(r.bookType)>-1;var n=Yn();Hg(r=r||{});var i=Dr();var s="",f=0;r.cellXfs=[];Dd(r.cellXfs,{},{revssf:{General:0}});if(!e.Props)e.Props={};s="docProps/core.xml";Fr(i,s,di(e.Props,r));n.coreprops.push(s);ri(r.rels,2,s,qn.CORE_PROPS);s="docProps/app.xml";if(e.Props&&e.Props.SheetNames){}else if(!e.Workbook||!e.Workbook.Sheets)e.Props.SheetNames=e.SheetNames;else{var o=[];for(var c=0;c<e.SheetNames.length;++c)if((e.Workbook.Sheets[c]||{}).Hidden!=2)o.push(e.SheetNames[c]);e.Props.SheetNames=o}e.Props.Worksheets=e.Props.SheetNames.length;Fr(i,s,gi(e.Props,r));n.extprops.push(s);ri(r.rels,3,s,qn.EXT_PROPS);if(e.Custprops!==e.Props&&rr(e.Custprops||{}).length>0){s="docProps/custom.xml";Fr(i,s,Ti(e.Custprops,r));n.custprops.push(s);ri(r.rels,4,s,qn.CUST_PROPS)}var l=["SheetJ5"];r.tcid=0;for(f=1;f<=e.SheetNames.length;++f){var u={"!id":{}};var h=e.Sheets[e.SheetNames[f-1]];var d=(h||{})["!type"]||"sheet";switch(d){case"chart":;default:s="xl/worksheets/sheet"+f+"."+t;Fr(i,s,pv(f-1,r,e,u));n.sheets.push(s);ri(r.wbrels,-1,"worksheets/sheet"+f+"."+t,qn.WS[0]);}if(h){var v=h["!comments"];var p=false;var m="";if(v&&v.length>0){var b=false;v.forEach(function(e){e[1].forEach(function(e){if(e.T==true)b=true})});if(b){m="xl/threadedComments/threadedComment"+f+"."+t;Fr(i,m,cu(v,l,r));n.threadedcomments.push(m);ri(u,-1,"../threadedComments/threadedComment"+f+"."+t,qn.TCMNT)}m="xl/comments"+f+"."+t;Fr(i,m,fu(v,r));n.comments.push(m);ri(u,-1,"../comments"+f+"."+t,qn.CMNT);p=true}if(h["!legacy"]){if(p)Fr(i,"xl/drawings/vmlDrawing"+f+".vml",nu(f,h["!comments"]))}delete h["!comments"];delete h["!legacy"]}if(u["!id"].rId1)Fr(i,Zn(s),ei(u))}if(r.Strings!=null&&r.Strings.length>0){s="xl/sharedStrings."+t;Fr(i,s,Ho(r.Strings,r));n.strs.push(s);ri(r.wbrels,-1,"sharedStrings."+t,qn.SST)}s="xl/workbook."+t;Fr(i,s,rm(e,r));n.workbooks.push(s);ri(r.rels,1,s,qn.WB);s="xl/theme/theme1.xml";Fr(i,s,Il(e.Themes,r));n.themes.push(s);ri(r.wbrels,-1,"theme/theme1.xml",qn.THEME);s="xl/styles."+t;Fr(i,s,$c(e,r));n.styles.push(s);ri(r.wbrels,-1,"styles."+t,qn.STY);if(e.vbaraw&&a){s="xl/vbaProject.bin";Fr(i,s,e.vbaraw);n.vba.push(s);ri(r.wbrels,-1,"vbaProject.bin",qn.VBA)}s="xl/metadata."+t;Fr(i,s,Jl());n.metadata.push(s);ri(r.wbrels,-1,"metadata."+t,qn.XLMETA);if(l.length>1){s="xl/persons/person.xml";Fr(i,s,uu(l,r));n.people.push(s);ri(r.wbrels,-1,"persons/person.xml",qn.PEOPLE)}Fr(i,"[Content_Types].xml",Jn(n,r));Fr(i,"_rels/.rels",ei(r.rels));Fr(i,"xl/_rels/workbook."+t+".rels",ei(r.wbrels));delete r.revssf;delete r.ssf;return i}function qg(e,r){var t="";switch((r||{}).type||"base64"){case"buffer":return[e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]];case"base64":t=k(e.slice(0,12));break;case"binary":t=e;break;case"array":return[e[0],e[1],e[2],e[3],e[4],e[5],e[6],e[7]];default:throw new Error("Unrecognized type "+(r&&r.type||"undefined"));}return[t.charCodeAt(0),t.charCodeAt(1),t.charCodeAt(2),t.charCodeAt(3),t.charCodeAt(4),t.charCodeAt(5),t.charCodeAt(6),t.charCodeAt(7)]}function Zg(e,r){if(Ke.find(e,"EncryptedPackage"))return $g(e,r);return vb(e,r)}function Qg(e,r){var t,a=e;var n=r||{};if(!n.type)n.type=T&&Buffer.isBuffer(e)?"buffer":"base64";t=Pr(a,n);return Xg(t,n)}function ew(e,r){var t=0;e:while(t<e.length)switch(e.charCodeAt(t)){case 10:;case 13:;case 32:++t;break;case 60:return jm(e.slice(t),r);default:break e;}return Ao.to_workbook(e,r)}function rw(e,r){var t="",a=qg(e,r);switch(r.type){case"base64":t=k(e);break;case"binary":t=e;break;case"buffer":t=e.toString("binary");break;case"array":t=br(e);break;default:throw new Error("Unrecognized type "+r.type);}if(a[0]==239&&a[1]==187&&a[2]==191)t=ct(t);r.type="binary";return ew(t,r)}function tw(e,r){var t=e;if(r.type=="base64")t=k(t);t=a.utils.decode(1200,t.slice(2),"str");r.type="binary";return ew(t,r)}function aw(e){return!e.match(/[^\x00-\x7F]/)?e:lt(e)}function nw(e,r,t,a){if(a){t.type="string";return Ao.to_workbook(e,t)}return Ao.to_workbook(r,t)}function iw(e,r){c();var t=r||{};if(typeof ArrayBuffer!=="undefined"&&e instanceof ArrayBuffer)return iw(new Uint8Array(e),(t=gr(t),t.type="array",t));if(typeof Uint8Array!=="undefined"&&e instanceof Uint8Array&&!t.type)t.type=typeof Deno!=="undefined"?"buffer":"array";var a=e,n=[0,0,0,0],i=false;if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}Rd={};if(t.dateNF)Rd.dateNF=t.dateNF;if(!t.type)t.type=T&&Buffer.isBuffer(e)?"buffer":"base64";if(t.type=="file"){t.type=T?"buffer":"binary";a=er(e);if(typeof Uint8Array!=="undefined"&&!T)t.type="array"}if(t.type=="string"){i=true;t.type="binary";t.codepage=65001;a=aw(e)}if(t.type=="array"&&typeof Uint8Array!=="undefined"&&e instanceof Uint8Array&&typeof ArrayBuffer!=="undefined"){var s=new ArrayBuffer(3),f=new Uint8Array(s);f.foo="bar";if(!f.foo){t=gr(t);t.type="array";return iw(R(a),t)}}switch((n=qg(a,t))[0]){case 208:if(n[1]===207&&n[2]===17&&n[3]===224&&n[4]===161&&n[5]===177&&n[6]===26&&n[7]===225)return Zg(Ke.read(a,t),t);break;case 9:if(n[1]<=8)return vb(a,t);break;case 60:return jm(a,t);case 73:if(n[1]===73&&n[2]===42&&n[3]===0)throw new Error("TIFF Image File is not a spreadsheet");if(n[1]===68)return xo(a,t);break;case 84:if(n[1]===65&&n[2]===66&&n[3]===76)return So.to_workbook(a,t);break;case 80:return n[1]===75&&n[2]<9&&n[3]<9?Qg(a,t):nw(e,a,t,i);case 239:return n[3]===60?jm(a,t):nw(e,a,t,i);case 255:if(n[1]===254){return tw(a,t)}else if(n[1]===0&&n[2]===2&&n[3]===0)return Co.to_workbook(a,t);break;case 0:if(n[1]===0){if(n[2]>=2&&n[3]===0)return Co.to_workbook(a,t);if(n[2]===0&&(n[3]===8||n[3]===9))return Co.to_workbook(a,t)}break;case 3:;case 131:;case 139:;case 140:return Eo.to_workbook(a,t);case 123:if(n[1]===92&&n[2]===114&&n[3]===116)return mc.to_workbook(a,t);break;case 10:;case 13:;case 32:return rw(a,t);case 137:if(n[1]===80&&n[2]===78&&n[3]===71)throw new Error("PNG Image File is not a spreadsheet");break;}if(To.indexOf(n[0])>-1&&n[2]<=12&&n[3]<=31)return Eo.to_workbook(a,t);return nw(e,a,t,i)}function sw(e,r){var t=r||{};t.type="file";return iw(e,t)}function fw(e,r){switch(r.type){case"base64":;case"binary":break;case"buffer":;case"array":r.type="";break;case"file":return Qe(r.file,Ke.write(e,{type:T?"buffer":""}));case"string":throw new Error("'string' output type invalid for '"+r.bookType+"' files");default:throw new Error("Unrecognized type "+r.type);}return Ke.write(e,r)}function ow(e,r){var t=gr(r||{});var a=Yg(e,t);return lw(a,t)}function cw(e,r){var t=gr(r||{});var a=Jg(e,t);return lw(a,t)}function lw(e,r){var t={};var a=T?"nodebuffer":typeof Uint8Array!=="undefined"?"array":"string";if(r.compression)t.compression="DEFLATE";if(r.password)t.type=a;else switch(r.type){case"base64":t.type="base64";break;case"binary":t.type="string";break;case"string":throw new Error("'string' output type invalid for '"+r.bookType+"' files");case"buffer":;case"file":t.type=a;break;default:throw new Error("Unrecognized type "+r.type);}var n=e.FullPaths?Ke.write(e,{fileType:"zip",type:{nodebuffer:"buffer",string:"binary"}[t.type]||t.type,compression:!!r.compression}):e.generate(t);if(typeof Deno!=="undefined"){if(typeof n=="string"){if(r.type=="binary"||r.type=="base64")return n;n=new Uint8Array(A(n))}}if(r.password&&typeof encrypt_agile!=="undefined")return fw(encrypt_agile(n,r.password),r);if(r.type==="file")return Qe(r.file,n);return r.type=="string"?ct(n):n}function uw(e,r){var t=r||{};var a=pb(e,t);return fw(a,t)}function hw(e,r,t){if(!t)t="";var a=t+e;switch(r.type){case"base64":return w(lt(a));case"binary":return lt(a);case"string":return e;case"file":return Qe(r.file,a,"utf8");case"buffer":{if(T)return E(a,"utf8");else if(typeof TextEncoder!=="undefined")return(new TextEncoder).encode(a);else return hw(a,{type:"binary"}).split("").map(function(e){return e.charCodeAt(0)})};}throw new Error("Unrecognized type "+r.type)}function dw(e,r){switch(r.type){case"base64":return w(e);case"binary":return e;case"string":return e;case"file":return Qe(r.file,e,"binary");case"buffer":{if(T)return E(e,"binary");else return e.split("").map(function(e){return e.charCodeAt(0)})};}throw new Error("Unrecognized type "+r.type)}function vw(e,r){switch(r.type){case"string":;case"base64":;case"binary":var t="";for(var a=0;a<e.length;++a)t+=String.fromCharCode(e[a]);return r.type=="base64"?w(t):r.type=="string"?ct(t):t;case"file":return Qe(r.file,e);case"buffer":return e;default:throw new Error("Unrecognized type "+r.type);}}function pw(e,r){c();Zp(e);var t=gr(r||{});if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=pw(e,t);t.type="array";return A(a)}return cw(e,t)}function mw(e,r){c();Zp(e);var t=gr(r||{});if(t.cellStyles){t.cellNF=true;t.sheetStubs=true}if(t.type=="array"){t.type="binary";var a=mw(e,t);t.type="array";return A(a)}var n=0;if(t.sheet){if(typeof t.sheet=="number")n=t.sheet;else n=e.SheetNames.indexOf(t.sheet);if(!e.SheetNames[n])throw new Error("Sheet not found: "+t.sheet+" : "+typeof t.sheet)}switch(t.bookType||"xlsb"){case"xml":;case"xlml":return hw(nb(e,t),t);case"slk":;case"sylk":return hw(yo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"htm":;case"html":return hw(Vb(e.Sheets[e.SheetNames[n]],t),t);case"txt":return dw(Aw(e.Sheets[e.SheetNames[n]],t),t);case"csv":return hw(_w(e.Sheets[e.SheetNames[n]],t),t,"\ufeff");case"dif":return hw(So.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"dbf":return vw(Eo.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"prn":return hw(Ao.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"rtf":return hw(mc.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"eth":return hw(_o.from_sheet(e.Sheets[e.SheetNames[n]],t),t);case"fods":return hw(tg(e,t),t);case"wk1":return vw(Co.sheet_to_wk1(e.Sheets[e.SheetNames[n]],t),t);case"wk3":return vw(Co.book_to_wk3(e,t),t);case"biff2":if(!t.biff)t.biff=2;case"biff3":if(!t.biff)t.biff=3;case"biff4":if(!t.biff)t.biff=4;return vw(Lb(e,t),t);case"biff5":if(!t.biff)t.biff=5;case"biff8":;case"xla":;case"xls":if(!t.biff)t.biff=8;return uw(e,t);case"xlsx":;case"xlsm":;case"xlam":;case"xlsb":;case"numbers":;case"ods":return ow(e,t);default:throw new Error("Unrecognized bookType |"+t.bookType+"|");}}function bw(e){if(e.bookType)return;var r={xls:"biff8",htm:"html",slk:"sylk",socialcalc:"eth",Sh33tJS:"WTF"};var t=e.file.slice(e.file.lastIndexOf(".")).toLowerCase();if(t.match(/^\.[a-z]+$/))e.bookType=t.slice(1);e.bookType=r[e.bookType]||e.bookType}function gw(e,r,t){var a=t||{};a.type="file";a.file=r;bw(a);return mw(e,a)}function ww(e,r,t){var a=t||{};a.type="file";a.file=r;bw(a);return pw(e,a)}function kw(e,r,t,a){var n=t||{};n.type="file";n.file=e;bw(n);n.type="buffer";var i=a;if(!(i instanceof Function))i=t;return Je.writeFile(e,mw(r,n),i)}function Tw(e,r,t,a,n,i,s,f){var o=Ta(t);var c=f.defval,l=f.raw||!Object.prototype.hasOwnProperty.call(f,"raw");var u=true;var h=n===1?[]:{};if(n!==1){if(Object.defineProperty)try{Object.defineProperty(h,"__rowNum__",{value:t,enumerable:false})}catch(d){h.__rowNum__=t}else h.__rowNum__=t}if(!s||e[t])for(var v=r.s.c;v<=r.e.c;++v){var p=s?e[t][v]:e[a[v]+o];if(p===undefined||p.t===undefined){if(c===undefined)continue;if(i[v]!=null){h[i[v]]=c}continue}var m=p.v;switch(p.t){case"z":if(m==null)break;continue;case"e":m=m==0?null:void 0;break;case"s":;case"d":;case"b":;case"n":break;default:throw new Error("unrecognized type "+p.t);}if(i[v]!=null){if(m==null){if(p.t=="e"&&m===null)h[i[v]]=null;else if(c!==undefined)h[i[v]]=c;else if(l&&m===null)h[i[v]]=null;else continue}else{h[i[v]]=l&&(p.t!=="n"||p.t==="n"&&f.rawNumbers!==false)?m:Pa(p,m,f)}if(m!=null)u=false}}return{row:h,isempty:u}}function Ew(e,r){if(e==null||e["!ref"]==null)return[];var t={t:"n",v:0},a=0,n=1,i=[],s=0,f="";var o={s:{r:0,c:0},e:{r:0,c:0}};var c=r||{};var l=c.range!=null?c.range:e["!ref"];if(c.header===1)a=1;else if(c.header==="A")a=2;else if(Array.isArray(c.header))a=3;else if(c.header==null)a=0;switch(typeof l){case"string":o=Fa(l);break;case"number":o=Fa(e["!ref"]);o.s.r=l;break;default:o=l;}if(a>0)n=0;var u=Ta(o.s.r);var h=[];var d=[];var v=0,p=0;var m=Array.isArray(e);var b=o.s.r,g=0;var w={};if(m&&!e[b])e[b]=[];var k=c.skipHidden&&e["!cols"]||[];var T=c.skipHidden&&e["!rows"]||[];for(g=o.s.c;g<=o.e.c;++g){if((k[g]||{}).hidden)continue;h[g]=_a(g);t=m?e[b][g]:e[h[g]+u];switch(a){case 1:i[g]=g-o.s.c;break;case 2:i[g]=h[g];break;case 3:i[g]=c.header[g-o.s.c];break;default:if(t==null)t={w:"__EMPTY",t:"s"};f=s=Pa(t,null,c);p=w[s]||0;if(!p)w[s]=1;else{do{f=s+"_"+p++}while(w[f]);w[s]=p;w[f]=1}i[g]=f;}}for(b=o.s.r+n;b<=o.e.r;++b){if((T[b]||{}).hidden)continue;var E=Tw(e,o,b,h,a,i,m,c);if(E.isempty===false||(a===1?c.blankrows!==false:!!c.blankrows))d[v++]=E.row}d.length=v;return d}var yw=/"/g;function Sw(e,r,t,a,n,i,s,f){var o=true;var c=[],l="",u=Ta(t);for(var h=r.s.c;h<=r.e.c;++h){if(!a[h])continue;var d=f.dense?(e[t]||[])[h]:e[a[h]+u];if(d==null)l="";else if(d.v!=null){o=false;l=""+(f.rawNumbers&&d.t=="n"?d.v:Pa(d,null,f));for(var v=0,p=0;v!==l.length;++v)if((p=l.charCodeAt(v))===n||p===i||p===34||f.forceQuotes){l='"'+l.replace(yw,'""')+'"';break}if(l=="ID")l='"ID"'}else if(d.f!=null&&!d.F){o=false;l="="+d.f;if(l.indexOf(",")>=0)l='"'+l.replace(yw,'""')+'"'}else l="";c.push(l)}if(f.blankrows===false&&o)return null;return c.join(s)}function _w(e,r){var t=[];var a=r==null?{}:r;if(e==null||e["!ref"]==null)return"";var n=Fa(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",o=f.charCodeAt(0);var c=new RegExp((i=="|"?"\\|":i)+"+$");var l="",u=[];a.dense=Array.isArray(e);var h=a.skipHidden&&e["!cols"]||[];var d=a.skipHidden&&e["!rows"]||[];for(var v=n.s.c;v<=n.e.c;++v)if(!(h[v]||{}).hidden)u[v]=_a(v);var p=0;for(var m=n.s.r;m<=n.e.r;++m){if((d[m]||{}).hidden)continue;l=Sw(e,n,m,u,s,o,i,a);if(l==null){continue}if(a.strip)l=l.replace(c,"");if(l||a.blankrows!==false)t.push((p++?f:"")+l)}delete a.dense;return t.join("")}function Aw(e,r){if(!r)r={};r.FS="\t";r.RS="\n";var t=_w(e,r);if(typeof a=="undefined"||r.type=="string")return t;var n=a.utils.encode(1200,t,"str");return String.fromCharCode(255)+String.fromCharCode(254)+n}function xw(e){var r="",t,a="";if(e==null||e["!ref"]==null)return[];var n=Fa(e["!ref"]),i="",s=[],f;var o=[];var c=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=_a(f);for(var l=n.s.r;l<=n.e.r;++l){i=Ta(l);for(f=n.s.c;f<=n.e.c;++f){r=s[f]+i;t=c?(e[l]||[])[f]:e[r];a="";if(t===undefined)continue;else if(t.F!=null){r=t.F;if(!t.f)continue;a=t.f;if(r.indexOf(":")==-1)r=r+":"+r}if(t.f!=null)a=t.f;else if(t.t=="z")continue;else if(t.t=="n"&&t.v!=null)a=""+t.v;else if(t.t=="b")a=t.v?"TRUE":"FALSE";else if(t.w!==undefined)a="'"+t.w;else if(t.v===undefined)continue;else if(t.t=="s")a="'"+t.v;else a=""+t.v;o[o.length]=r+"="+a}}return o}function Cw(e,r,t){var a=t||{};var n=+!a.skipHeader;var i=e||{};var s=0,f=0;if(i&&a.origin!=null){if(typeof a.origin=="number")s=a.origin;else{var o=typeof a.origin=="string"?Ra(a.origin):a.origin;s=o.r;f=o.c}}var c;var l={s:{c:0,r:0},e:{c:f,r:s+r.length-1+n}};if(i["!ref"]){var u=Fa(i["!ref"]);l.e.c=Math.max(l.e.c,u.e.c);l.e.r=Math.max(l.e.r,u.e.r);if(s==-1){s=u.e.r+1;l.e.r=s+r.length-1+n}}else{if(s==-1){s=0;l.e.r=r.length-1+n}}var h=a.header||[],d=0;r.forEach(function(e,r){rr(e).forEach(function(t){if((d=h.indexOf(t))==-1)h[d=h.length]=t;var o=e[t];var l="z";var u="";var v=Oa({c:f+d,r:s+r+n});c=Ow(i,v);if(o&&typeof o==="object"&&!(o instanceof Date)){i[v]=o}else{if(typeof o=="number")l="n";else if(typeof o=="boolean")l="b";else if(typeof o=="string")l="s";else if(o instanceof Date){l="d";if(!a.cellDates){l="n";o=fr(o)}u=a.dateNF||X[14]}else if(o===null&&a.nullError){l="e";o=0}if(!c)i[v]=c={t:l,v:o};else{c.t=l;c.v=o;delete c.w;delete c.R;if(u)c.z=u}if(u)c.z=u}})});l.e.c=Math.max(l.e.c,f+h.length-1);var v=Ta(s);if(n)for(d=0;d<h.length;++d)i[_a(d+f)+v]={t:"s",v:h[d]};i["!ref"]=Na(l);return i}function Rw(e,r){return Cw(null,e,r)}function Ow(e,r,t){if(typeof r=="string"){if(Array.isArray(e)){var a=Ra(r);if(!e[a.r])e[a.r]=[];return e[a.r][a.c]||(e[a.r][a.c]={t:"z"})}return e[r]||(e[r]={t:"z"})}if(typeof r!="number")return Ow(e,Oa(r));return Ow(e,Oa({r:r,c:t||0}))}function Iw(e,r){if(typeof r=="number"){if(r>=0&&e.SheetNames.length>r)return r;throw new Error("Cannot find sheet # "+r)}else if(typeof r=="string"){var t=e.SheetNames.indexOf(r);if(t>-1)return t;throw new Error("Cannot find sheet name |"+r+"|")}else throw new Error("Cannot find sheet |"+r+"|")}function Nw(){return{SheetNames:[],Sheets:{}}}function Fw(e,r,t,a){var n=1;if(!t)for(;n<=65535;++n,t=undefined)if(e.SheetNames.indexOf(t="Sheet"+n)==-1)break;if(!t||e.SheetNames.length>=65535)throw new Error("Too many worksheets");if(a&&e.SheetNames.indexOf(t)>=0){var i=t.match(/(^.*?)(\d+)$/);n=i&&+i[2]||0;var s=i&&i[1]||t;for(++n;n<=65535;++n)if(e.SheetNames.indexOf(t=s+n)==-1)break}Jp(t);if(e.SheetNames.indexOf(t)>=0)throw new Error("Worksheet with name |"+t+"| already exists!");e.SheetNames.push(t);e.Sheets[t]=r;return t}function Dw(e,r,t){if(!e.Workbook)e.Workbook={};if(!e.Workbook.Sheets)e.Workbook.Sheets=[];var a=Iw(e,r);if(!e.Workbook.Sheets[a])e.Workbook.Sheets[a]={};switch(t){case 0:;case 1:;case 2:break;default:throw new Error("Bad sheet visibility setting "+t);}e.Workbook.Sheets[a].Hidden=t}function Pw(e,r){e.z=r;return e}function Lw(e,r,t){if(!r){delete e.l}else{e.l={Target:r};if(t)e.l.Tooltip=t}return e}function Mw(e,r,t){return Lw(e,"#"+r,t)}function Uw(e,r,t){if(!e.c)e.c=[];e.c.push({t:r,a:t||"SheetJS"})}function Bw(e,r,t,a){var n=typeof r!="string"?r:Fa(r);var i=typeof r=="string"?r:Na(r);for(var s=n.s.r;s<=n.e.r;++s)for(var f=n.s.c;f<=n.e.c;++f){var o=Ow(e,s,f);o.t="n";o.F=i;delete o.v;if(s==n.s.r&&f==n.s.c){o.f=t;if(a)o.D=true}}return e}var Ww={encode_col:_a,encode_row:Ta,encode_cell:Oa,encode_range:Na,decode_col:Sa,decode_row:ka,split_cell:Ca,decode_cell:Ra,decode_range:Ia,format_cell:Pa,sheet_add_aoa:Ma,sheet_add_json:Cw,sheet_add_dom:Gb,aoa_to_sheet:Ua,json_to_sheet:Rw,table_to_sheet:jb,table_to_book:Xb,sheet_to_csv:_w,sheet_to_txt:Aw,sheet_to_json:Ew,sheet_to_html:Vb,sheet_to_formulae:xw,sheet_to_row_object_array:Ew,sheet_get_cell:Ow,book_new:Nw,book_append_sheet:Fw,book_set_sheet_visibility:Dw,cell_set_number_format:Pw,cell_set_hyperlink:Lw,cell_set_internal_link:Mw,cell_add_comment:Uw,sheet_set_array_formula:Bw,consts:{SHEET_VISIBLE:0,SHEET_HIDDEN:1,SHEET_VERY_HIDDEN:2}};var Hw;function zw(e){Hw=e}function Vw(e,r){var t=Hw();var a=r==null?{}:r;if(e==null||e["!ref"]==null){t.push(null);return t}var n=Fa(e["!ref"]);var i=a.FS!==undefined?a.FS:",",s=i.charCodeAt(0);var f=a.RS!==undefined?a.RS:"\n",o=f.charCodeAt(0);var c=new RegExp((i=="|"?"\\|":i)+"+$");var l="",u=[];a.dense=Array.isArray(e);var h=a.skipHidden&&e["!cols"]||[];var d=a.skipHidden&&e["!rows"]||[];for(var v=n.s.c;v<=n.e.c;++v)if(!(h[v]||{}).hidden)u[v]=_a(v);var p=n.s.r;var m=false,b=0;t._read=function(){if(!m){m=true;return t.push("\ufeff")}while(p<=n.e.r){++p;if((d[p-1]||{}).hidden)continue;l=Sw(e,n,p-1,u,s,o,i,a);if(l!=null){if(a.strip)l=l.replace(c,"");if(l||a.blankrows!==false)return t.push((b++?f:"")+l)}}return t.push(null)};return t}function Gw(e,r){var t=Hw();var a=r||{};var n=a.header!=null?a.header:Bb;var i=a.footer!=null?a.footer:Wb;t.push(n);var s=Ia(e["!ref"]);a.dense=Array.isArray(e);t.push(zb(e,s,a));var f=s.s.r;var o=false;t._read=function(){if(f>s.e.r){if(!o){o=true;t.push("</table>"+i)}return t.push(null)}while(f<=s.e.r){t.push(Ub(e,s,f,a));++f;break}};return t}function jw(e,r){var t=Hw({objectMode:true});if(e==null||e["!ref"]==null){t.push(null);return t}var a={t:"n",v:0},n=0,i=1,s=[],f=0,o="";var c={s:{r:0,c:0},e:{r:0,c:0}};var l=r||{};var u=l.range!=null?l.range:e["!ref"];if(l.header===1)n=1;else if(l.header==="A")n=2;else if(Array.isArray(l.header))n=3;switch(typeof u){case"string":c=Fa(u);break;case"number":c=Fa(e["!ref"]);c.s.r=u;break;default:c=u;}if(n>0)i=0;var h=Ta(c.s.r);var d=[];var v=0;var p=Array.isArray(e);var m=c.s.r,b=0;var g={};if(p&&!e[m])e[m]=[];var w=l.skipHidden&&e["!cols"]||[];var k=l.skipHidden&&e["!rows"]||[];for(b=c.s.c;b<=c.e.c;++b){if((w[b]||{}).hidden)continue;d[b]=_a(b);a=p?e[m][b]:e[d[b]+h];switch(n){case 1:s[b]=b-c.s.c;break;case 2:s[b]=d[b];break;case 3:s[b]=l.header[b-c.s.c];break;default:if(a==null)a={w:"__EMPTY",t:"s"};o=f=Pa(a,null,l);v=g[f]||0;if(!v)g[f]=1;else{do{o=f+"_"+v++}while(g[o]);g[f]=v;g[o]=1}s[b]=o;}}m=c.s.r+i;t._read=function(){while(m<=c.e.r){if((k[m-1]||{}).hidden)continue;var r=Tw(e,c,m,d,n,s,p,l);++m;if(r.isempty===false||(n===1?l.blankrows!==false:!!l.blankrows)){t.push(r.row);return}}return t.push(null)};return t}var Xw={to_json:jw,to_html:Gw,to_csv:Vw,set_readable:zw};if(typeof vb!=="undefined")e.parse_xlscfb=vb;e.parse_zip=Xg;e.read=iw;e.readFile=sw;e.readFileSync=sw;e.write=mw;e.writeFile=gw;e.writeFileSync=gw;e.writeFileAsync=kw;e.utils=Ww;e.writeXLSX=pw;e.writeFileXLSX=ww;e.SSF=Ve;if(typeof Xw!=="undefined")e.stream=Xw;if(typeof Ke!=="undefined")e.CFB=Ke;if(typeof require!=="undefined"){var $w=undefined;if(($w||{}).Readable)zw($w.Readable)}}if(typeof exports!=="undefined")make_xlsx_lib(exports);else if(typeof module!=="undefined"&&module.exports)make_xlsx_lib(module.exports);else if(typeof define==="function"&&define.amd)define("xlsx",function(){if(!XLSX.version)make_xlsx_lib(XLSX);return XLSX});else make_xlsx_lib(XLSX);if(typeof window!=="undefined"&&!window.XLSX)try{window.XLSX=XLSX}catch(e){}
 </script>
 <script>
-var POUR_CONFIG = {"applicationName": "POUR 공사실적 검색기", "workbook": {"directory": ".", "pattern": "*.xlsx", "preferredNameContains": "POUR", "headerScanRows": 40, "minimumRecognizedHeaders": 2, "allowOpenXmlFallback": true}, "paths": {"regions": "regions.json", "cacheDirectory": "cache", "searchIndex": "cache/search-index.json", "buildResponse": "cache/build-response.json", "metadataDebug": "cache/metadata.json", "exportRequest": "cache/export-request.json", "exportResponse": "cache/export-response.json", "selectedWorkbook": "cache/selected-workbook.json", "selectResponse": "cache/select-response.json", "exportDirectory": "exports"}, "columnAliases": {"공사년도": "년도", "년도": "년도", "공 사 명": "공사명", "공사명": "공사명", "주소": "현장주소", "현장주소": "현장주소"}, "valueAliases": {"공종": {"슁글": "싱글"}, "지역": {"강원": "강원도", "세종": "세종시"}}, "searchFields": ["공종", "공사명", "시공사", "지역", "도시", "년도", "특허번호", "전화번호"], "resultColumns": [{"key": "순번", "label": "순번", "width": 70}, {"key": "지역", "label": "지역", "width": 90}, {"key": "도시", "label": "도시", "width": 100}, {"key": "특허번호", "label": "특허번호", "width": 170}, {"key": "발주처(아파트명)", "label": "발주처(아파트명)", "width": 220}, {"key": "공사명", "label": "공사명", "width": 360}, {"key": "전화번호", "label": "전화번호", "width": 145}, {"key": "세대수", "label": "세대수", "width": 90}], "duplicateRules": [{"level": 1, "status": "Confirmed Duplicate", "fields": ["공사명", "시공사", "현장주소"]}, {"level": 2, "status": "Possible Duplicate", "fields": ["공사명", "시공사"]}, {"level": 3, "status": "Possible Duplicate", "fields": ["공사명", "현장주소"]}], "export": {"filePrefix": "POUR_공사실적", "worksheetName": "검색결과", "includeMetadataColumns": true}};
+var POUR_CONFIG = {"applicationName": "POUR 공사실적 검색기", "workbook": {"directory": ".", "pattern": "*.xlsx", "preferredNameContains": "POUR", "headerScanRows": 40, "minimumRecognizedHeaders": 2, "allowOpenXmlFallback": true}, "paths": {"regions": "regions.json", "cacheDirectory": "cache", "searchIndex": "cache/search-index.json", "buildResponse": "cache/build-response.json", "metadataDebug": "cache/metadata.json", "exportRequest": "cache/export-request.json", "exportResponse": "cache/export-response.json", "selectedWorkbook": "cache/selected-workbook.json", "selectResponse": "cache/select-response.json", "exportDirectory": "exports"}, "columnAliases": {"공사년도": "년도", "년도": "년도", "공 사 명": "공사명", "공사명": "공사명", "주소": "현장주소", "현장주소": "현장주소"}, "valueAliases": {"공종": {"슁글": "싱글", "상글": "싱글"}, "지역": {"강원": "강원도", "세종": "세종시"}}, "searchFields": ["공종", "공사명", "시공사", "지역", "도시", "년도", "특허번호", "전화번호"], "resultColumns": [{"key": "순번", "label": "순번", "width": 70}, {"key": "지역", "label": "지역", "width": 90}, {"key": "도시", "label": "도시", "width": 100}, {"key": "특허번호", "label": "특허번호", "width": 170}, {"key": "발주처(아파트명)", "label": "발주처(아파트명)", "width": 220}, {"key": "공사명", "label": "공사명", "width": 360}, {"key": "전화번호", "label": "전화번호", "width": 145}, {"key": "세대수", "label": "세대수", "width": 90}], "duplicateRules": [{"level": 1, "status": "Confirmed Duplicate", "fields": ["공사명", "시공사", "현장주소"]}, {"level": 2, "status": "Possible Duplicate", "fields": ["공사명", "시공사"]}, {"level": 3, "status": "Possible Duplicate", "fields": ["공사명", "현장주소"]}], "export": {"filePrefix": "POUR_공사실적", "worksheetName": "검색결과", "includeMetadataColumns": true}};
 var POUR_REGIONS = {"schemaVersion": 1, "asOf": "2026-07-30", "source": {"authority": "행정안전부 행정표준코드관리시스템", "dataset": "법정동 코드 전체자료 (현존 코드만)", "url": "https://www.code.go.kr/stdcode/regCodeL.do"}, "aliases": {"경기": "경기도", "강원": "강원특별자치도", "강원도": "강원특별자치도", "세종": "세종특별자치시", "세종시": "세종특별자치시", "서울": "서울특별시", "부산": "부산광역시", "대구": "대구광역시", "인천": "인천광역시", "대전": "대전광역시", "울산": "울산광역시", "충북": "충청북도", "충남": "충청남도", "경북": "경상북도", "경남": "경상남도", "전북": "전북특별자치도", "전라북도": "전북특별자치도", "제주": "제주특별자치도", "제주도": "제주특별자치도", "광주": "전남광주통합특별시", "광주광역시": "전남광주통합특별시", "전남": "전남광주통합특별시", "전라남도": "전남광주통합특별시"}, "provinces": [{"code": "11", "name": "서울특별시", "districts": [{"code": "11110", "name": "종로구"}, {"code": "11140", "name": "중구"}, {"code": "11170", "name": "용산구"}, {"code": "11200", "name": "성동구"}, {"code": "11215", "name": "광진구"}, {"code": "11230", "name": "동대문구"}, {"code": "11260", "name": "중랑구"}, {"code": "11290", "name": "성북구"}, {"code": "11305", "name": "강북구"}, {"code": "11320", "name": "도봉구"}, {"code": "11350", "name": "노원구"}, {"code": "11380", "name": "은평구"}, {"code": "11410", "name": "서대문구"}, {"code": "11440", "name": "마포구"}, {"code": "11470", "name": "양천구"}, {"code": "11500", "name": "강서구"}, {"code": "11530", "name": "구로구"}, {"code": "11545", "name": "금천구"}, {"code": "11560", "name": "영등포구"}, {"code": "11590", "name": "동작구"}, {"code": "11620", "name": "관악구"}, {"code": "11650", "name": "서초구"}, {"code": "11680", "name": "강남구"}, {"code": "11710", "name": "송파구"}, {"code": "11740", "name": "강동구"}]}, {"code": "12", "name": "전남광주통합특별시", "districts": [{"code": "12110", "name": "목포시"}, {"code": "12130", "name": "여수시"}, {"code": "12150", "name": "순천시"}, {"code": "12170", "name": "나주시"}, {"code": "12190", "name": "광양시"}, {"code": "12210", "name": "동구"}, {"code": "12240", "name": "서구"}, {"code": "12270", "name": "남구"}, {"code": "12300", "name": "북구"}, {"code": "12330", "name": "광산구"}, {"code": "12710", "name": "담양군"}, {"code": "12720", "name": "곡성군"}, {"code": "12730", "name": "구례군"}, {"code": "12740", "name": "고흥군"}, {"code": "12750", "name": "보성군"}, {"code": "12760", "name": "화순군"}, {"code": "12770", "name": "장흥군"}, {"code": "12780", "name": "강진군"}, {"code": "12790", "name": "해남군"}, {"code": "12800", "name": "영암군"}, {"code": "12810", "name": "무안군"}, {"code": "12820", "name": "함평군"}, {"code": "12830", "name": "영광군"}, {"code": "12840", "name": "장성군"}, {"code": "12850", "name": "완도군"}, {"code": "12860", "name": "진도군"}, {"code": "12870", "name": "신안군"}]}, {"code": "26", "name": "부산광역시", "districts": [{"code": "26110", "name": "중구"}, {"code": "26140", "name": "서구"}, {"code": "26170", "name": "동구"}, {"code": "26200", "name": "영도구"}, {"code": "26230", "name": "부산진구"}, {"code": "26260", "name": "동래구"}, {"code": "26290", "name": "남구"}, {"code": "26320", "name": "북구"}, {"code": "26350", "name": "해운대구"}, {"code": "26380", "name": "사하구"}, {"code": "26410", "name": "금정구"}, {"code": "26440", "name": "강서구"}, {"code": "26470", "name": "연제구"}, {"code": "26500", "name": "수영구"}, {"code": "26530", "name": "사상구"}, {"code": "26710", "name": "기장군"}]}, {"code": "27", "name": "대구광역시", "districts": [{"code": "27110", "name": "중구"}, {"code": "27140", "name": "동구"}, {"code": "27170", "name": "서구"}, {"code": "27200", "name": "남구"}, {"code": "27230", "name": "북구"}, {"code": "27260", "name": "수성구"}, {"code": "27290", "name": "달서구"}, {"code": "27710", "name": "달성군"}, {"code": "27720", "name": "군위군"}]}, {"code": "28", "name": "인천광역시", "districts": [{"code": "28125", "name": "제물포구"}, {"code": "28155", "name": "영종구"}, {"code": "28177", "name": "미추홀구"}, {"code": "28185", "name": "연수구"}, {"code": "28200", "name": "남동구"}, {"code": "28237", "name": "부평구"}, {"code": "28245", "name": "계양구"}, {"code": "28275", "name": "서해구"}, {"code": "28290", "name": "검단구"}, {"code": "28710", "name": "강화군"}, {"code": "28720", "name": "옹진군"}]}, {"code": "30", "name": "대전광역시", "districts": [{"code": "30110", "name": "동구"}, {"code": "30140", "name": "중구"}, {"code": "30170", "name": "서구"}, {"code": "30200", "name": "유성구"}, {"code": "30230", "name": "대덕구"}]}, {"code": "31", "name": "울산광역시", "districts": [{"code": "31110", "name": "중구"}, {"code": "31140", "name": "남구"}, {"code": "31170", "name": "동구"}, {"code": "31200", "name": "북구"}, {"code": "31710", "name": "울주군"}]}, {"code": "36", "name": "세종특별자치시", "districts": []}, {"code": "41", "name": "경기도", "districts": [{"code": "41110", "name": "수원시"}, {"code": "41111", "name": "수원시 장안구"}, {"code": "41113", "name": "수원시 권선구"}, {"code": "41115", "name": "수원시 팔달구"}, {"code": "41117", "name": "수원시 영통구"}, {"code": "41130", "name": "성남시"}, {"code": "41131", "name": "성남시 수정구"}, {"code": "41133", "name": "성남시 중원구"}, {"code": "41135", "name": "성남시 분당구"}, {"code": "41150", "name": "의정부시"}, {"code": "41170", "name": "안양시"}, {"code": "41171", "name": "안양시 만안구"}, {"code": "41173", "name": "안양시 동안구"}, {"code": "41190", "name": "부천시"}, {"code": "41192", "name": "부천시 원미구"}, {"code": "41194", "name": "부천시 소사구"}, {"code": "41196", "name": "부천시 오정구"}, {"code": "41210", "name": "광명시"}, {"code": "41220", "name": "평택시"}, {"code": "41250", "name": "동두천시"}, {"code": "41270", "name": "안산시"}, {"code": "41271", "name": "안산시 상록구"}, {"code": "41273", "name": "안산시 단원구"}, {"code": "41280", "name": "고양시"}, {"code": "41281", "name": "고양시 덕양구"}, {"code": "41285", "name": "고양시 일산동구"}, {"code": "41287", "name": "고양시 일산서구"}, {"code": "41290", "name": "과천시"}, {"code": "41310", "name": "구리시"}, {"code": "41360", "name": "남양주시"}, {"code": "41370", "name": "오산시"}, {"code": "41390", "name": "시흥시"}, {"code": "41410", "name": "군포시"}, {"code": "41430", "name": "의왕시"}, {"code": "41450", "name": "하남시"}, {"code": "41460", "name": "용인시"}, {"code": "41461", "name": "용인시 처인구"}, {"code": "41463", "name": "용인시 기흥구"}, {"code": "41465", "name": "용인시 수지구"}, {"code": "41480", "name": "파주시"}, {"code": "41500", "name": "이천시"}, {"code": "41550", "name": "안성시"}, {"code": "41570", "name": "김포시"}, {"code": "41590", "name": "화성시"}, {"code": "41591", "name": "화성시 만세구"}, {"code": "41593", "name": "화성시 효행구"}, {"code": "41595", "name": "화성시 병점구"}, {"code": "41597", "name": "화성시 동탄구"}, {"code": "41610", "name": "광주시"}, {"code": "41630", "name": "양주시"}, {"code": "41650", "name": "포천시"}, {"code": "41670", "name": "여주시"}, {"code": "41800", "name": "연천군"}, {"code": "41820", "name": "가평군"}, {"code": "41830", "name": "양평군"}]}, {"code": "43", "name": "충청북도", "districts": [{"code": "43110", "name": "청주시"}, {"code": "43111", "name": "청주시 상당구"}, {"code": "43112", "name": "청주시 서원구"}, {"code": "43113", "name": "청주시 흥덕구"}, {"code": "43114", "name": "청주시 청원구"}, {"code": "43130", "name": "충주시"}, {"code": "43150", "name": "제천시"}, {"code": "43720", "name": "보은군"}, {"code": "43730", "name": "옥천군"}, {"code": "43740", "name": "영동군"}, {"code": "43745", "name": "증평군"}, {"code": "43750", "name": "진천군"}, {"code": "43760", "name": "괴산군"}, {"code": "43770", "name": "음성군"}, {"code": "43800", "name": "단양군"}]}, {"code": "44", "name": "충청남도", "districts": [{"code": "44130", "name": "천안시"}, {"code": "44131", "name": "천안시 동남구"}, {"code": "44133", "name": "천안시 서북구"}, {"code": "44150", "name": "공주시"}, {"code": "44180", "name": "보령시"}, {"code": "44200", "name": "아산시"}, {"code": "44210", "name": "서산시"}, {"code": "44230", "name": "논산시"}, {"code": "44250", "name": "계룡시"}, {"code": "44270", "name": "당진시"}, {"code": "44710", "name": "금산군"}, {"code": "44760", "name": "부여군"}, {"code": "44770", "name": "서천군"}, {"code": "44790", "name": "청양군"}, {"code": "44800", "name": "홍성군"}, {"code": "44810", "name": "예산군"}, {"code": "44825", "name": "태안군"}]}, {"code": "47", "name": "경상북도", "districts": [{"code": "47110", "name": "포항시"}, {"code": "47111", "name": "포항시 남구"}, {"code": "47113", "name": "포항시 북구"}, {"code": "47130", "name": "경주시"}, {"code": "47150", "name": "김천시"}, {"code": "47170", "name": "안동시"}, {"code": "47190", "name": "구미시"}, {"code": "47210", "name": "영주시"}, {"code": "47230", "name": "영천시"}, {"code": "47250", "name": "상주시"}, {"code": "47280", "name": "문경시"}, {"code": "47290", "name": "경산시"}, {"code": "47730", "name": "의성군"}, {"code": "47750", "name": "청송군"}, {"code": "47760", "name": "영양군"}, {"code": "47770", "name": "영덕군"}, {"code": "47820", "name": "청도군"}, {"code": "47830", "name": "고령군"}, {"code": "47840", "name": "성주군"}, {"code": "47850", "name": "칠곡군"}, {"code": "47900", "name": "예천군"}, {"code": "47920", "name": "봉화군"}, {"code": "47930", "name": "울진군"}, {"code": "47940", "name": "울릉군"}]}, {"code": "48", "name": "경상남도", "districts": [{"code": "48120", "name": "창원시"}, {"code": "48121", "name": "창원시 의창구"}, {"code": "48123", "name": "창원시 성산구"}, {"code": "48125", "name": "창원시 마산합포구"}, {"code": "48127", "name": "창원시 마산회원구"}, {"code": "48129", "name": "창원시 진해구"}, {"code": "48170", "name": "진주시"}, {"code": "48220", "name": "통영시"}, {"code": "48240", "name": "사천시"}, {"code": "48250", "name": "김해시"}, {"code": "48270", "name": "밀양시"}, {"code": "48310", "name": "거제시"}, {"code": "48330", "name": "양산시"}, {"code": "48720", "name": "의령군"}, {"code": "48730", "name": "함안군"}, {"code": "48740", "name": "창녕군"}, {"code": "48820", "name": "고성군"}, {"code": "48840", "name": "남해군"}, {"code": "48850", "name": "하동군"}, {"code": "48860", "name": "산청군"}, {"code": "48870", "name": "함양군"}, {"code": "48880", "name": "거창군"}, {"code": "48890", "name": "합천군"}]}, {"code": "50", "name": "제주특별자치도", "districts": [{"code": "50110", "name": "제주시"}, {"code": "50130", "name": "서귀포시"}]}, {"code": "51", "name": "강원특별자치도", "districts": [{"code": "51110", "name": "춘천시"}, {"code": "51130", "name": "원주시"}, {"code": "51150", "name": "강릉시"}, {"code": "51170", "name": "동해시"}, {"code": "51190", "name": "태백시"}, {"code": "51210", "name": "속초시"}, {"code": "51230", "name": "삼척시"}, {"code": "51720", "name": "홍천군"}, {"code": "51730", "name": "횡성군"}, {"code": "51750", "name": "영월군"}, {"code": "51760", "name": "평창군"}, {"code": "51770", "name": "정선군"}, {"code": "51780", "name": "철원군"}, {"code": "51790", "name": "화천군"}, {"code": "51800", "name": "양구군"}, {"code": "51810", "name": "인제군"}, {"code": "51820", "name": "고성군"}, {"code": "51830", "name": "양양군"}]}, {"code": "52", "name": "전북특별자치도", "districts": [{"code": "52110", "name": "전주시"}, {"code": "52111", "name": "전주시 완산구"}, {"code": "52113", "name": "전주시 덕진구"}, {"code": "52130", "name": "군산시"}, {"code": "52140", "name": "익산시"}, {"code": "52180", "name": "정읍시"}, {"code": "52190", "name": "남원시"}, {"code": "52210", "name": "김제시"}, {"code": "52710", "name": "완주군"}, {"code": "52720", "name": "진안군"}, {"code": "52730", "name": "무주군"}, {"code": "52740", "name": "장수군"}, {"code": "52750", "name": "임실군"}, {"code": "52770", "name": "순창군"}, {"code": "52790", "name": "고창군"}, {"code": "52800", "name": "부안군"}]}]};
 </script>
 <script>/**
@@ -736,7 +739,7 @@ var POUR_REGIONS = {"schemaVersion": 1, "asOf": "2026-07-30", "source": {"author
 
     var workTypes = [];
     records.forEach(function (r) {
-      text(r.data["공종"]).split(/[,;/\r\n]+/).forEach(function (part) {
+      text(r.data["공종"]).split(/[,;/\s\r\n]+/).forEach(function (part) {
         var v = part.trim(); if (v) workTypes.push(v);
       });
     });
@@ -1021,14 +1024,14 @@ function buildIndexFromFile(file, done) {
 function resetSearchState() {
   try { window.localStorage.removeItem("pourSearchCriteria"); } catch (e) {}
   POUR_STATE.index = null;
-  ["patentFilter", "cityFilter",
+  ["cityFilter",
    "startYearFilter", "endYearFilter"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) { el.value = ""; el.options.length = 1; }     // "전체" 만 남긴다
   });
   var households = document.getElementById("householdInput");
   if (households) households.value = "";
-  ["workTypePanel", "regionPanel"].forEach(function (id) {
+  ["workTypePanel", "regionPanel", "patentPanel"].forEach(function (id) {
     var panel = document.getElementById(id);
     if (panel) panel.innerHTML = "";
   });
@@ -1251,6 +1254,39 @@ function timestampText() {
     var inputs = byId("regionPanel").getElementsByTagName("input");
     for (i = 0; i < inputs.length; i++) { inputs[i].checked = !!selected[inputs[i].value]; }
     updateRegionSummary();
+  }
+
+  // 특허번호 다중 선택. 값은 "10-" 을 뗀 번호, 화면에는 "10-" 을 붙여 보인다.
+  function getSelectedPatentNumbers() {
+    var panel = byId("patentPanel");
+    var inputs = panel ? panel.getElementsByTagName("input") : [];
+    var values = [];
+    var i;
+    for (i = 0; i < inputs.length; i++) {
+      if (inputs[i].checked) { values.push(inputs[i].value); }
+    }
+    return values;
+  }
+
+  function formatPatentNumbers(values) {
+    var texts = [];
+    var i;
+    for (i = 0; i < values.length; i++) { texts.push("10-" + values[i]); }
+    return texts;
+  }
+
+  function updatePatentSummary() {
+    byId("patentButton").innerText = getWorkTypeSummary(formatPatentNumbers(getSelectedPatentNumbers()));
+  }
+
+  function setSelectedPatentNumbers(values) {
+    var selected = {};
+    var i;
+    values = values || [];
+    for (i = 0; i < values.length; i++) { selected[String(values[i]).replace(/^10-/, "")] = true; }
+    var inputs = byId("patentPanel").getElementsByTagName("input");
+    for (i = 0; i < inputs.length; i++) { inputs[i].checked = !!selected[inputs[i].value]; }
+    updatePatentSummary();
   }
 
   function byId(id) {
@@ -1494,6 +1530,15 @@ function timestampText() {
     return false;
   }
 
+  function recordMatchesAnyPatent(record, patentQueries) {
+    if (!patentQueries.length) { return true; }
+    var i;
+    for (i = 0; i < patentQueries.length; i++) {
+      if (recordMatches(record, patentQueries[i], "특허번호")) { return true; }
+    }
+    return false;
+  }
+
   function applyFilters() {
     var startedAt = new Date().getTime();
     var workTypeQueries = getSelectedWorkTypes();
@@ -1505,7 +1550,7 @@ function timestampText() {
     var provinceCodes = getSelectedProvinceCodes();
     var cityName = provinceCodes.length === 1 ? byId("cityFilter").value : "";
     var minimumHouseholds = getMinimumHouseholds();
-    var patentQuery = byId("patentFilter").value;
+    var patentQueries = getSelectedPatentNumbers();
     var startYear = Number(byId("startYearFilter").value || 0);
     var endYear = Number(byId("endYearFilter").value || 0);
     var output = [];
@@ -1537,7 +1582,7 @@ function timestampText() {
         locationMatches = recordMatchesLocation(record, provinceCodes[provinceIndex], cityName);
       }
       if (workTypeMatches && locationMatches &&
-          recordMatches(record, patentQuery, "특허번호") &&
+          recordMatchesAnyPatent(record, patentQueries) &&
           record._searchCache.households >= minimumHouseholds) {
         output.push(record);
       }
@@ -1586,7 +1631,7 @@ function timestampText() {
     byId("criteriaSummary").innerText = "공종 " + criteria.workType + " · 지역 " + (criteria.region || "전체") +
       " · 도시 " + (criteria.district || "전체") + " · 세대수 " +
       (criteria.minimumHouseholds ? Number(criteria.minimumHouseholds).toLocaleString() + "세대 이상" : "전체") +
-      " · 특허번호 " + (criteria.patentNumber ? "10-" + criteria.patentNumber : "전체") +
+      " · 특허번호 " + (criteria.patentNumber || "전체") +
       " · 기간 " + (criteria.startYear || "전체") + " ~ " + (criteria.endYear || "전체");
     byId("yearSummary").innerText = summarizeCounts("년도", true);
     byId("workTypeSummary").innerText = summarizeCounts("공종", false);
@@ -1916,11 +1961,26 @@ function timestampText() {
       alert("내보낼 검색 결과가 없습니다.");
       return;
     }
+    // 선택한 경우에만 PDF에 각 실적의 공종명을 함께 담는다.
+    // 직접 저장과 인쇄 대체 경로가 동일한 열 구성을 사용한다.
+    var includeWorkType = byId("pdfIncludeWorkType").checked;
+    var pdfColumns = state.config.resultColumns.filter(function (c) {
+      return includeWorkType || c.key !== "공종";
+    });
+    var hasWorkType = pdfColumns.some(function (c) { return c.key === "공종"; });
+    if (includeWorkType && !hasWorkType) {
+      var workTypeAt = pdfColumns.length;
+      pdfColumns.some(function (c, i) {
+        if (c.key === "공사명") { workTypeAt = i + 1; return true; }
+        return false;
+      });
+      pdfColumns.splice(workTypeAt, 0, { key: "공종", label: "공종명", width: 140 });
+    }
     var payload = {
       rows: rows,
-      columns: state.config.resultColumns.map(function (c) { return c.key; }),
-      labels: state.config.resultColumns.map(function (c) { return c.label; }),
-      widths: state.config.resultColumns.map(function (c) { return c.width || 60; }),
+      columns: pdfColumns.map(function (c) { return c.key; }),
+      labels: pdfColumns.map(function (c) { return c.label; }),
+      widths: pdfColumns.map(function (c) { return c.width || 60; }),
       criteriaText: describeCriteria(getSelectedCriteria())
     };
     setBusy(true, "PDF 만드는 중...", rows.length + "건을 담고 있습니다.");
@@ -2016,6 +2076,7 @@ function timestampText() {
   function getSelectedCriteria() {
     var workTypes = getSelectedWorkTypes();
     var provinceCodes = getSelectedProvinceCodes();
+    var patentNumbers = getSelectedPatentNumbers();
     var city = byId("cityFilter");
     return {
       workType: workTypes.length ? getWorkTypeSummary(workTypes) : "전체",
@@ -2025,7 +2086,8 @@ function timestampText() {
       district: city.selectedIndex > 0 ? city.options[city.selectedIndex].text : "",
       districtOfficial: city.value,
       minimumHouseholds: getMinimumHouseholds(),
-      patentNumber: byId("patentFilter").value,
+      patentNumber: formatPatentNumbers(patentNumbers).join(", "),
+      patentNumbers: patentNumbers,
       startYear: byId("startYearFilter").value,
       endYear: byId("endYearFilter").value,
       nameCompany: ""
@@ -2087,14 +2149,21 @@ function timestampText() {
 
   function populatePatentFilter() {
     var keys = state.index.metadata.patentNumbers || [];
-    var select = byId("patentFilter");
+    var panel = byId("patentPanel");
+    panel.innerHTML = "";
     var i;
     for (i = 0; i < keys.length; i++) {
-      var option = document.createElement("option");
-      option.value = String(keys[i]).replace(/^10-/, "");
-      option.text = /^10-/.test(keys[i]) ? keys[i] : "10-" + keys[i];
-      select.add(option);
+      var label = document.createElement("label");
+      label.className = "check-combo-option";
+      var checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = String(keys[i]).replace(/^10-/, "");
+      checkbox.onclick = updatePatentSummary;
+      label.appendChild(checkbox);
+      label.appendChild(document.createTextNode(/^10-/.test(keys[i]) ? keys[i] : "10-" + keys[i]));
+      panel.appendChild(label);
     }
+    updatePatentSummary();
   }
 
   function saveSearchCriteria() {
@@ -2107,7 +2176,7 @@ function timestampText() {
       var saved = JSON.parse(window.localStorage.getItem("pourSearchCriteria") || "null");
       if (!saved) { return; }
       setSelectedWorkTypes(saved.workTypes || (saved.workType && saved.workType !== "전체" ? [saved.workType] : []));
-      byId("patentFilter").value = saved.patentNumber || "";
+      setSelectedPatentNumbers(saved.patentNumbers || (saved.patentNumber ? [saved.patentNumber] : []));
       setSelectedProvinces(saved.regionCodes || (saved.regionCode ? [saved.regionCode] : []));
       populateCityFilter(saved.districtOfficial || "");
       byId("householdInput").value = saved.minimumHouseholds || "";
@@ -2151,7 +2220,6 @@ function timestampText() {
     byId("exportXlsxButton").disabled = true;
     if (byId("exportCsvButton")) byId("exportCsvButton").disabled = true;
     if (byId("exportPdfButton")) byId("exportPdfButton").disabled = true;
-    byId("patentFilter").options.length = 1;
     byId("startYearFilter").options.length = 1;
     byId("endYearFilter").options.length = 1;
     populateFilters();
@@ -2193,24 +2261,28 @@ function timestampText() {
       if (event.stopPropagation) { event.stopPropagation(); }
       event.cancelBubble = true;
     }
-    function bindCheckCombo(buttonId, comboId, panelId, otherComboId) {
+    var comboIds = ["workTypeCombo", "regionCombo", "patentCombo"];
+    function bindCheckCombo(buttonId, comboId, panelId) {
       byId(buttonId).onclick = function (event) {
         stopEvent(event);
-        byId(otherComboId).className = "check-combo";
         var combo = byId(comboId);
-        combo.className = combo.className.indexOf(" open") >= 0 ? "check-combo" : "check-combo open";
+        var willOpen = combo.className.indexOf(" open") < 0;
+        var i;
+        for (i = 0; i < comboIds.length; i++) { byId(comboIds[i]).className = "check-combo"; }
+        if (willOpen) { combo.className = "check-combo open"; }
       };
       // 목록 안을 눌러도 닫히지 않게 해서 여러 개를 이어서 고를 수 있게 한다.
       byId(panelId).onclick = stopEvent;
     }
-    bindCheckCombo("workTypeButton", "workTypeCombo", "workTypePanel", "regionCombo");
-    bindCheckCombo("regionButton", "regionCombo", "regionPanel", "workTypeCombo");
+    bindCheckCombo("workTypeButton", "workTypeCombo", "workTypePanel");
+    bindCheckCombo("regionButton", "regionCombo", "regionPanel");
+    bindCheckCombo("patentButton", "patentCombo", "patentPanel");
     byId("clearButton").onclick = function () {
       setSelectedWorkTypes([]);
       setSelectedProvinces([]);
       populateCityFilter("");
       byId("householdInput").value = "";
-      byId("patentFilter").value = "";
+      setSelectedPatentNumbers([]);
       byId("startYearFilter").value = "";
       byId("endYearFilter").value = "";
       applyFilters();
@@ -2269,6 +2341,7 @@ function timestampText() {
       byId("selectionMenu").className = "context-menu";
       byId("workTypeCombo").className = "check-combo";
       byId("regionCombo").className = "check-combo";
+      byId("patentCombo").className = "check-combo";
     };
   }
 
@@ -2352,6 +2425,21 @@ window.onload = initialize;
       : nums[0] + "년 ~ " + nums[nums.length - 1] + "년";
   }
 
+  // 행을 연도별로 나눈다. 연도 안에서는 화면에서 정렬한 순서를 그대로 둔다.
+  function groupByYear(rows, keys) {
+    var byKey = {};
+    rows.forEach(function (r) {
+      var y = (r.data && r.data["년도"]) || "";
+      y = y === "" || y === null || y === undefined ? UNKNOWN_YEAR : String(y);
+      (byKey[y] = byKey[y] || []).push(r);
+    });
+    return keys.map(function (k) { return { key: k, rows: byKey[k] }; });
+  }
+
+  function yearLabel(key) {
+    return key === UNKNOWN_YEAR ? key : key + "년";
+  }
+
   // 대비책. PDF 를 직접 만들지 못할 때만 인쇄창을 쓴다.
   // 이 경로에서는 브라우저가 주소·날짜를 머리글/바닥글로 넣을 수 있으므로
   // @page 여백을 0 으로 두어 그 자리를 없앴고, 안내 문구도 함께 띄운다.
@@ -2371,13 +2459,25 @@ window.onload = initialize;
       return '<col style="width:' + ((widths[i] || 60) / wsum * 100).toFixed(2) + '%">';
     }).join("") + "</colgroup>";
     var head = "<tr>" + labels.map(function (l) { return "<th>" + esc(l) + "</th>"; }).join("") + "</tr>";
-    var body = rows.map(function (r) {
-      return "<tr>" + columns.map(function (key, ci) {
-        var v = r.original && r.original[key] !== undefined ? r.original[key] : (r.data ? r.data[key] : "");
-        var cls = ci === 0 ? " class=\"num\""
-          : (key === "지역" || key === "도시" || key === "세대수" ? " class=\"mid\"" : "");
-        return "<td" + cls + ">" + esc(v) + "</td>";
-      }).join("") + "</tr>";
+    function bodyRows(groupRows) {
+      return groupRows.map(function (r) {
+        return "<tr>" + columns.map(function (key, ci) {
+          var v = r.original && r.original[key] !== undefined ? r.original[key] : (r.data ? r.data[key] : "");
+          var cls = ci === 0 ? " class=\"num\""
+            : (key === "지역" || key === "도시" || key === "세대수" ? " class=\"mid\"" : "");
+          return "<td" + cls + ">" + esc(v) + "</td>";
+        }).join("") + "</tr>";
+      }).join("");
+    }
+
+    // 연도마다 새 쪽에서 시작하고, 머리글에 그 연도를 적는다.
+    var sections = groupByYear(rows, yb.keys).map(function (g) {
+      return '<section class="pdf-body">' +
+        '<div class="pdf-head"><b>공사실적 목록</b><em>' + esc(yearLabel(g.key)) + ' · ' +
+          g.rows.length.toLocaleString() + '건</em><span>' + esc(period) + ' · 총 ' +
+          total.toLocaleString() + '건</span></div>' +
+        '<table>' + cols + '<thead>' + head + '</thead><tbody>' + bodyRows(g.rows) + '</tbody></table>' +
+      '</section>';
     }).join("");
 
     var html =
@@ -2388,11 +2488,7 @@ window.onload = initialize;
         '<p class="total">총 ' + total.toLocaleString() + '건</p>' +
         '<div class="foot"><img src="' + LOGO_NETFORM + '" alt=""><img src="' + LOGO_POUR + '" alt=""></div>' +
       '</section>' +
-      '<section class="pdf-body">' +
-        '<div class="pdf-head"><b>공사실적 목록</b><span>' + esc(period) + ' · 총 ' +
-          total.toLocaleString() + '건</span></div>' +
-        '<table>' + cols + '<thead>' + head + '</thead><tbody>' + body + '</tbody></table>' +
-      '</section>' +
+      sections +
       '<section class="pdf-close">' +
         '<div class="rule"></div>' +
         '<h2>위와 같이 공사실적을 제출합니다.</h2>' +
@@ -2930,6 +3026,11 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   };
 
   function sanitize(text) {
+    // 엑셀에서 복사된 특수 공백과 보이지 않는 서식 문자를 정리한다.
+    // 조합형 한글은 같은 글자의 완성형으로 정규화해 글꼴 누락을 막는다.
+    if (text.normalize) { text = text.normalize("NFC"); }
+    text = text.replace(/[\u00A0\u2000-\u200A\u202F\u205F]/g, " ")
+      .replace(/[\u00AD\u200B\u2060\uFEFF]/g, "");
     buildCoverage();
     if (!coverage) { return text; }
     var out = "";
@@ -3000,6 +3101,36 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     if (!nums.length) { return UNKNOWN_YEAR; }
     return nums[0] === nums[nums.length - 1]
       ? nums[0] + "년" : nums[0] + "년 ~ " + nums[nums.length - 1] + "년";
+  }
+
+  // 행을 연도별로 나눈다. 연도 안에서는 화면에서 정렬한 순서를 그대로 둔다.
+  function groupByYear(rows, keys) {
+    var byKey = {};
+    rows.forEach(function (r) {
+      var y = (r.data && r.data["년도"]) || "";
+      y = (y === "" || y === null || y === undefined) ? UNKNOWN_YEAR : String(y);
+      (byKey[y] = byKey[y] || []).push(r);
+    });
+    return keys.map(function (k) { return { key: k, rows: byKey[k] }; });
+  }
+
+  function yearLabel(key) {
+    return key === UNKNOWN_YEAR ? key : key + "년";
+  }
+
+  // 오른쪽 가장자리의 연도 색인 탭. 바인더 색인처럼 연도마다 아래로 한 칸씩 내려간다.
+  function yearTab(doc, label, index, count) {
+    var top = M + 46, bottom = PH - M - 24;
+    var gap = 4;
+    var h = Math.min(72, (bottom - top - gap * (count - 1)) / count);
+    var w = 20;
+    var y = top + index * (h + gap);
+    fill(doc, ORANGE);
+    doc.roundedRect(PW - w, y, w + 6, h, 4, 4, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(Math.min(9, h / 5.5));
+    // 세로로 돌려 쓴다 (아래에서 위로 읽힌다)
+    doc.text(label, PW - w / 2 + 3, y + h / 2 + doc.getTextWidth(label) / 2, { angle: 90 });
   }
 
   function bottomLogos(doc) {
@@ -3105,17 +3236,25 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     fontReady = true;
 
     coverPage(doc, period, total);
-    doc.addPage();
 
     // 순번은 엑셀에 적힌 값이 아니라 이 문서의 차례로 매긴다.
     // 검색·필터를 걸면 원래 번호가 띄엄띄엄해져 제출본에서 어긋나 보인다.
+    // 연도별로 나눠도 순번은 문서 처음부터 끝까지 이어진다.
     var seqAt = columns.indexOf("순번");
-    var body = rows.map(function (r, rowIndex) {
-      return columns.map(function (key, colIndex) {
-        if (colIndex === seqAt) { return String(rowIndex + 1); }
-        var v = r.original && r.original[key] !== undefined ? r.original[key] : (r.data ? r.data[key] : "");
-        return v === null || v === undefined ? "" : sanitize(String(v));
-      });
+    var seq = 0;
+    var groups = groupByYear(rows, yb.keys).map(function (g) {
+      return {
+        label: sanitize(yearLabel(g.key)),
+        count: g.rows.length,
+        body: g.rows.map(function (r) {
+          seq++;
+          return columns.map(function (key, colIndex) {
+            if (colIndex === seqAt) { return String(seq); }
+            var v = r.original && r.original[key] !== undefined ? r.original[key] : (r.data ? r.data[key] : "");
+            return v === null || v === undefined ? "" : sanitize(String(v));
+          });
+        })
+      };
     });
 
     var avail = PW - M * 2;
@@ -3128,57 +3267,76 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
       if (k === "지역" || k === "도시" || k === "세대수") { colStyles[i].halign = "center"; }
     });
 
-    doc.autoTable({
-      head: [labels],
-      body: body,
-      startY: M + 46,
-      margin: { top: M + 46, right: M, bottom: M + 24, left: M },
-      theme: "grid",
-      styles: {
-        font: FONT, fontStyle: "normal", fontSize: 7.6, cellPadding: 4,
-        lineColor: LINE, lineWidth: 0.5, textColor: INK, overflow: "linebreak",
-        valign: "top", minCellHeight: 0
-      },
-      headStyles: {
-        font: FONT, fillColor: NAVY, textColor: [255, 255, 255],
-        halign: "center", fontSize: 8, lineColor: NAVY, cellPadding: 5
-      },
-      alternateRowStyles: { fillColor: ZEBRA },
-      columnStyles: colStyles,
-      rowPageBreak: "avoid",
-      showHead: "everyPage",
-      didDrawPage: function (data) {
-        // 머리글 : 문서명 + 기간·건수 (우리가 그린 것)
-        setColor(doc, NAVY);
-        doc.setFontSize(12);
-        drawText(doc, "공사실적 목록", M, M + 16, { bold: true });
-        doc.setFontSize(8.5);
-        setColor(doc, GREY);
-        drawText(doc, period + " · 총 " + num(total) + "건", PW - M, M + 16, { align: "right" });
-        doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
-        doc.setLineWidth(2);
-        doc.line(M, M + 26, PW - M, M + 26);
-        doc.setLineWidth(0.5);
-
-        // 바닥글 : 회사명 + 쪽번호 (우리가 그린 것)
-        doc.setFontSize(8);
-        setColor(doc, GREY);
-        drawText(doc, "주식회사 넷폼", M, PH - M + 2);
-        drawText(doc, doc.internal.getNumberOfPages() + " / {tp}", PW - M, PH - M + 2, { align: "right" });
-      }
+    // 연도마다 새 쪽에서 표를 시작한다.
+    groups.forEach(function (g, groupIndex) {
+      doc.addPage();
+      doc.autoTable({
+        head: [labels],
+        body: g.body,
+        startY: M + 46,
+        margin: { top: M + 46, right: M, bottom: M + 24, left: M },
+        theme: "grid",
+        styles: {
+          font: FONT, fontStyle: "normal", fontSize: 7.6, cellPadding: 4,
+          lineColor: LINE, lineWidth: 0.5, textColor: INK, overflow: "linebreak",
+          valign: "top", minCellHeight: 0
+        },
+        headStyles: {
+          font: FONT, fillColor: NAVY, textColor: [255, 255, 255],
+          halign: "center", fontSize: 8, lineColor: NAVY, cellPadding: 5
+        },
+        alternateRowStyles: { fillColor: ZEBRA },
+        columnStyles: colStyles,
+        rowPageBreak: "avoid",
+        showHead: "everyPage",
+        didDrawPage: function (data) {
+          // 머리글 : 문서명 + 기간·건수 (우리가 그린 것)
+          setColor(doc, NAVY);
+          doc.setFontSize(12);
+          drawText(doc, "공사실적 목록", M, M + 16, { bold: true });
+          // 제목 옆에 이 쪽의 연도와 그 연도의 건수를 주황 띠로 적는다.
+          var yearText = g.label + " · " + num(g.count) + "건";
+          var yx = M + doc.getTextWidth("공사실적 목록") + 12;
+          doc.setFontSize(9.5);
+          var yw = doc.getTextWidth(yearText) + 14;
+          fill(doc, ORANGE);
+          doc.roundedRect(yx, M + 3, yw, 18, 3, 3, "F");
+          setColor(doc, [255, 255, 255]);
+          drawText(doc, yearText, yx + 7, M + 15.5, { bold: true });
+          doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
+          yearTab(doc, g.label, groupIndex, groups.length);
+          doc.setFontSize(8.5);
+          setColor(doc, GREY);
+          drawText(doc, period + " · 총 " + num(total) + "건", PW - M, M + 16, { align: "right" });
+          doc.setDrawColor(NAVY[0], NAVY[1], NAVY[2]);
+          doc.setLineWidth(2);
+          doc.line(M, M + 26, PW - M, M + 26);
+          doc.setLineWidth(0.5);
+  
+          // 바닥글 : 회사명 + 쪽번호 (우리가 그린 것)
+          doc.setFontSize(8);
+          setColor(doc, GREY);
+          drawText(doc, "주식회사 넷폼", M, PH - M + 2);
+          drawText(doc, doc.internal.getNumberOfPages() + " / {tp}", PW - M, PH - M + 2, { align: "right" });
+        }
+      });
     });
 
     closingPage(doc, period, total, criteria);
 
-    // 글꼴에 없는 글자가 있었다면 빈칸으로 나가므로 그대로 알린다.
+    // 지원하지 않는 문자가 남아 있으면 다운로드 전에 인쇄 대체 경로로 넘긴다.
     var flat = [];
-    body.forEach(function (r) { r.forEach(function (c) { flat.push(c); }); });
+    groups.forEach(function (g) {
+      g.body.forEach(function (r) { r.forEach(function (c) { flat.push(c); }); });
+    });
     flat.push(criteria);
     var miss = missingChars(flat);
     if (miss.length) {
-      window.alert("이 글꼴에 없는 글자가 있어 PDF 에서 빈칸으로 나옵니다.\n\n"
-        + miss.slice(0, 40).join(" ")
-        + (miss.length > 40 ? " … 모두 " + miss.length + "자" : ""));
+      // 빈칸이 생긴 PDF를 저장하지 않고 기존 인쇄 대체 경로로 넘긴다.
+      throw new Error("PDF 글꼴이 지원하지 않는 문자가 있습니다: "
+        + miss.slice(0, 40).map(function (c) {
+          return c + " (U+" + ("0000" + c.charCodeAt(0).toString(16).toUpperCase()).slice(-4) + ")";
+        }).join(", ") + ". 인쇄로 저장하면 브라우저의 대체 글꼴을 사용할 수 있습니다.");
     }
 
     // 쪽번호의 전체 쪽수를 채운다
